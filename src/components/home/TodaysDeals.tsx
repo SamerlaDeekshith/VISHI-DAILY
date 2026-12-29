@@ -1,8 +1,8 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { Clock, ArrowRight } from "lucide-react";
+import { ArrowRight, Clock } from "lucide-react";
 import Link from "next/link";
 import { getDealProducts } from "@/data/products";
 import ProductCard from "@/components/ui/ProductCard";
@@ -10,50 +10,32 @@ import ProductCard from "@/components/ui/ProductCard";
 function useCountdown(targetSeconds: number) {
   const [timeLeft, setTimeLeft] = useState(targetSeconds);
   useEffect(() => {
-    const t = setInterval(() => setTimeLeft((s) => (s > 0 ? s - 1 : 0)), 1000);
-    return () => clearInterval(t);
+    const timer = window.setInterval(() => setTimeLeft((seconds) => (seconds > 0 ? seconds - 1 : 0)), 1000);
+    return () => window.clearInterval(timer);
   }, []);
-  const h = Math.floor(timeLeft / 3600).toString().padStart(2, "0");
-  const m = Math.floor((timeLeft % 3600) / 60).toString().padStart(2, "0");
-  const s = (timeLeft % 60).toString().padStart(2, "0");
-  return { h, m, s };
+  return [Math.floor(timeLeft / 3600), Math.floor((timeLeft % 3600) / 60), timeLeft % 60]
+    .map((value) => value.toString().padStart(2, "0"));
 }
 
 export default function TodaysDeals() {
   const deals = getDealProducts();
-  const { h, m, s } = useCountdown(8 * 3600 + 42 * 60 + 18);
+  const [hours, minutes, seconds] = useCountdown(8 * 3600 + 42 * 60 + 18);
 
   return (
-    <section className="px-4 lg:px-8 py-10 bg-gradient-to-r from-red-50 to-orange-50 rounded-2xl mx-4 lg:mx-8" id="deals">
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-6 gap-3">
+    <section className="mx-auto max-w-7xl rounded-[28px] border border-[#33352b] bg-gradient-to-br from-[#191a15] via-[#171b15] to-[#121a14] px-4 py-9 shadow-[0_18px_50px_rgba(0,0,0,.22)] sm:px-6 lg:px-8 lg:py-11" id="deals">
+      <div className="mb-7 flex flex-col items-start justify-between gap-4 sm:mb-9 sm:flex-row sm:items-end">
         <div>
-          <h2 className="text-2xl font-bold text-gray-900 flex items-center gap-2">
-            🔥 Today&apos;s Deals
-          </h2>
-          <p className="text-sm text-gray-500 mt-1">Limited time offers — don&apos;t miss out!</p>
+          <p className="mb-2 text-[10px] font-bold uppercase tracking-[.2em] text-[#c5f36a]">A little something extra</p>
+          <h2 className="text-2xl font-extrabold tracking-tight text-[#f0f3eb] sm:text-3xl">Today&apos;s good finds</h2>
+          <p className="mt-1.5 text-sm text-[#9aa497]">Lovely prices on things you already love.</p>
         </div>
         <div className="flex items-center gap-3">
-          <div className="flex items-center gap-1.5 bg-red-600 text-white px-3 py-2 rounded-xl text-sm font-mono font-bold shadow-md">
-            <Clock className="w-4 h-4" />
-            <span>{h}:{m}:{s}</span>
-          </div>
-          <Link href="/category/groceries" className="flex items-center gap-1 text-sm text-green-600 font-semibold hover:underline">
-            View all <ArrowRight className="w-4 h-4" />
-          </Link>
+          <div className="flex items-center gap-1.5 rounded-full border border-[#c5f36a]/20 bg-[#c5f36a]/[.08] px-3.5 py-2 text-sm font-mono font-bold text-[#d2ff80]"><Clock className="h-4 w-4" /><span>{hours}:{minutes}:{seconds}</span></div>
+          <Link href="/category/groceries" className="flex items-center gap-1 text-sm font-bold text-[#c5f36a] hover:underline">See all <ArrowRight className="h-4 w-4" /></Link>
         </div>
       </div>
-      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
-        {deals.map((p, i) => (
-          <motion.div
-            key={p.id}
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: i * 0.08 }}
-          >
-            <ProductCard product={p} />
-          </motion.div>
-        ))}
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 md:grid-cols-4 lg:grid-cols-5">
+        {deals.map((product, index) => <motion.div key={product.id} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: index * 0.06 }}><ProductCard product={product} /></motion.div>)}
       </div>
     </section>
   );

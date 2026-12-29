@@ -25,19 +25,19 @@ export default function Newsletter() {
   };
 
   return (
-    <section className="px-4 lg:px-8 py-14">
+    <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
-        className="bg-gradient-to-r from-green-600 to-emerald-700 rounded-2xl p-8 md:p-12 text-center relative overflow-hidden"
+        className="relative overflow-hidden rounded-[28px] border border-[#2a372a] bg-gradient-to-br from-[#161e17] via-[#121a14] to-[#192218] p-8 text-center shadow-[0_22px_65px_rgba(0,0,0,.25)] sm:p-12"
       >
         {/* Background pattern */}
         <div className="absolute inset-0 opacity-10">
           {NEWSLETTER_BUBBLES.map(([width, height, top, left], i) => (
             <div
               key={i}
-              className="absolute rounded-full bg-white"
+              className="absolute rounded-full bg-[#c5f36a]"
               style={{
                 width,
                 height,
@@ -50,13 +50,13 @@ export default function Newsletter() {
         </div>
 
         <div className="relative z-10">
-          <div className="w-14 h-14 bg-white/20 rounded-2xl flex items-center justify-center mx-auto mb-4">
-            <Mail className="w-7 h-7 text-white" />
+          <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl border border-[#c5f36a]/20 bg-[#c5f36a]/[.08]">
+            <Mail className="h-7 w-7 text-[#c5f36a]" />
           </div>
-          <h2 className="text-2xl md:text-3xl font-bold text-white mb-2">
+          <h2 className="mb-2 text-2xl font-extrabold tracking-tight text-[#f0f3eb] sm:text-3xl">
             Get Exclusive Deals in Your Inbox
           </h2>
-          <p className="text-green-100 text-sm md:text-base mb-8 max-w-md mx-auto">
+          <p className="mx-auto mb-8 max-w-md text-sm text-[#9ba799] sm:text-base">
             Subscribe to our newsletter and get 15% off your next order, plus weekly deals and new arrivals.
           </p>
 
@@ -78,20 +78,20 @@ export default function Newsletter() {
                 placeholder="Enter your email address"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="flex-1 px-4 py-3 rounded-xl text-gray-900 text-sm font-medium placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-white/50"
+                className="flex-1 rounded-xl border border-[#313e31] bg-[#0e150f] px-4 py-3 text-sm font-medium text-[#edf2e9] placeholder:text-[#849182] focus:outline-none focus:ring-2 focus:ring-[#c5f36a]/20"
                 aria-label="Email for newsletter"
               />
               <motion.button
                 type="submit"
                 whileTap={{ scale: 0.97 }}
-                className="flex items-center justify-center gap-2 px-6 py-3 bg-white text-green-700 font-bold rounded-xl hover:bg-green-50 transition-colors shadow-lg whitespace-nowrap"
+                className="flex items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-[#c5f36a] px-6 py-3 font-extrabold text-[#152016] shadow-sm transition-colors hover:bg-[#d2ff80]"
               >
                 <Send className="w-4 h-4" /> Subscribe
               </motion.button>
             </form>
           )}
 
-          <p className="text-green-200 text-xs mt-4">
+          <p className="mt-4 text-xs text-[#7f8c7d]">
             No spam. Unsubscribe anytime. We respect your privacy.
           </p>
         </div>

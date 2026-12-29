@@ -40,17 +40,17 @@ export default function Navbar() {
     <header
       className={`sticky top-0 z-50 transition-all duration-300 ${
         scrolled
-          ? "bg-white/95 backdrop-blur-md shadow-md"
-          : "bg-white shadow-sm"
+          ? "bg-[#0f1610]/95 backdrop-blur-xl shadow-[0_12px_35px_rgba(0,0,0,.3)]"
+          : "bg-[#0f1610] shadow-[0_1px_0_rgba(197,243,106,.08)]"
       }`}
     >
       {/* ── Row 1: Logo + Nav + Icons ── */}
-      <nav className="max-w-7xl mx-auto px-4 py-2.5">
+      <nav className="max-w-7xl mx-auto px-4 py-3 sm:px-6 lg:px-8">
         <div className="flex items-center gap-4">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2 flex-shrink-0">
-            <img src="/store-logo.svg" alt="" className="w-9 h-9 object-contain" />
-            <span className="text-base font-bold text-gray-900 hidden sm:block leading-tight">
+            <img src="/store-logo.svg" alt="" className="h-10 w-10 rounded-xl bg-[#c5f36a] p-1 object-contain ring-1 ring-[#d2ff80]/30" />
+            <span className="hidden sm:block text-[15px] font-extrabold tracking-[.1em] text-[#d2ff80] leading-tight">
               VISHI DAILY
             </span>
           </Link>
@@ -195,8 +195,8 @@ export default function Navbar() {
       </nav>
 
       {/* ── Row 2: Full-width Search Bar ── */}
-      <div className="border-t border-gray-100 bg-white">
-        <div className="max-w-7xl mx-auto px-4 py-2">
+      <div className="border-t border-[#283329] bg-[#0f1610]">
+        <div className="max-w-7xl mx-auto px-4 py-2.5 sm:px-6 lg:px-8">
           <SearchBar />
         </div>
       </div>

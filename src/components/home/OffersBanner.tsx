@@ -2,81 +2,35 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { Tag } from "lucide-react";
+import { ArrowUpRight, Tag } from "lucide-react";
 
 const offers = [
-  {
-    title: "Buy 2 Get 1 Free",
-    desc: "On all Vijaya Milk Products. Stock up and save big!",
-    badge: "BOGO",
-    bg: "from-blue-500 to-indigo-600",
-    href: "/category/vijaya-milk-products",
-    img: "https://images.unsplash.com/photo-1550583724-b2692b85b150?w=300&q=80",
-  },
-  {
-    title: "Snacks Bonanza — Flat 25% OFF",
-    desc: "On all chips, namkeen, and munchies. Use code SNACK25",
-    badge: "25% OFF",
-    bg: "from-orange-500 to-red-600",
-    href: "/category/snacks",
-    img: "https://images.unsplash.com/photo-1566478989037-eec170784d0b?w=300&q=80",
-  },
-  {
-    title: "Grocery Essentials — Lowest Prices",
-    desc: "Atta, dal, rice, oil — get staples at unbeatable prices",
-    badge: "Best Price",
-    bg: "from-green-500 to-emerald-700",
-    href: "/category/groceries",
-    img: "https://images.unsplash.com/photo-1542838132-92c53300491e?w=300&q=80",
-  },
-  {
-    title: "Cool Drinks Mega Sale",
-    desc: "Beat the heat! Up to 20% off on all beverages",
-    badge: "20% OFF",
-    bg: "from-cyan-500 to-blue-600",
-    href: "/category/cool-drinks",
-    img: "https://images.unsplash.com/photo-1554866585-cd94860890b7?w=300&q=80",
-  },
+  { title: "A little more dairy", desc: "Buy 2, get 1 free on selected Vijaya dairy favourites.", badge: "BUY 2 GET 1", bg: "from-[#426f78] to-[#294d56]", href: "/category/vijaya-milk-products", img: "https://images.unsplash.com/photo-1550583724-b2692b85b150?w=600&q=80" },
+  { title: "Snack happy", desc: "Stock up on chips, namkeen and all your munch-time picks.", badge: "25% OFF", bg: "from-[#b76c45] to-[#854b3a]", href: "/category/snacks", img: "https://images.unsplash.com/photo-1566478989037-eec170784d0b?w=600&q=80" },
+  { title: "The everyday basket", desc: "Rice, dal, atta and more at prices that make sense.", badge: "GREAT VALUE", bg: "from-[#64804d] to-[#38583d]", href: "/category/groceries", img: "https://images.unsplash.com/photo-1542838132-92c53300491e?w=600&q=80" },
+  { title: "Sip into savings", desc: "Cool drinks and refreshments for every kind of day.", badge: "UP TO 20% OFF", bg: "from-[#658497] to-[#3d586b]", href: "/category/cool-drinks", img: "https://images.unsplash.com/photo-1554866585-cd94860890b7?w=600&q=80" },
 ];
 
 export default function OffersBanner() {
   return (
-    <section className="px-4 lg:px-8 py-10">
-      <div className="flex items-center justify-between mb-6">
-        <div>
-          <h2 className="text-2xl font-bold text-gray-900">🎁 Special Offers</h2>
-          <p className="text-sm text-gray-500 mt-1">Exclusive deals you won&apos;t find anywhere else</p>
-        </div>
+    <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+      <div className="mb-7 sm:mb-9">
+        <p className="mb-2 text-[10px] font-bold uppercase tracking-[.2em] text-[#9cba70]">A good day to save</p>
+        <h2 className="text-2xl font-extrabold tracking-tight text-[#f0f3eb] sm:text-3xl">Good things on offer</h2>
+        <p className="mt-1.5 text-sm text-[#929d90]">A few more reasons to fill your basket.</p>
       </div>
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        {offers.map((offer, i) => (
-          <motion.div
-            key={i}
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: i * 0.1 }}
-            whileHover={{ y: -4 }}
-          >
-            <Link
-              href={offer.href}
-              className={`relative block rounded-2xl bg-gradient-to-br ${offer.bg} p-5 overflow-hidden group`}
-            >
-              <div className="relative z-10">
-                <span className="inline-flex items-center gap-1 bg-white/20 text-white text-xs font-bold px-2.5 py-1 rounded-full mb-3">
-                  <Tag className="w-3 h-3" /> {offer.badge}
-                </span>
-                <h3 className="text-white font-bold text-base leading-snug mb-1.5">{offer.title}</h3>
-                <p className="text-white/75 text-xs leading-relaxed mb-4">{offer.desc}</p>
-                <span className="text-white text-xs font-semibold underline underline-offset-2 group-hover:opacity-80 transition-opacity">
-                  Shop Now →
-                </span>
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {offers.map((offer, index) => (
+          <motion.div key={offer.title} initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: index * 0.06 }} whileHover={{ y: -4 }}>
+            <Link href={offer.href} className={`group relative block min-h-56 overflow-hidden rounded-[24px] bg-gradient-to-br ${offer.bg} p-5 shadow-[0_12px_28px_rgba(40,54,35,.1)] transition-shadow hover:shadow-[0_18px_36px_rgba(40,54,35,.16)]`}>
+              <img src={offer.img} alt="" className="absolute inset-0 h-full w-full object-cover opacity-25 mix-blend-overlay transition-transform duration-500 group-hover:scale-105" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-white/5" />
+              <div className="relative z-10 flex h-full min-h-48 flex-col items-start">
+                <span className="mb-5 inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/15 px-3 py-1.5 text-[10px] font-bold tracking-wide text-white backdrop-blur-sm"><Tag className="h-3 w-3" /> {offer.badge}</span>
+                <h3 className="text-lg font-extrabold leading-tight text-white">{offer.title}</h3>
+                <p className="mt-2 max-w-[15rem] text-xs leading-5 text-white/80">{offer.desc}</p>
+                <span className="mt-auto inline-flex items-center gap-1 pt-5 text-xs font-bold text-white">Explore offer <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" /></span>
               </div>
-              <img
-                src={offer.img}
-                alt={offer.title}
-                className="absolute right-0 bottom-0 w-28 h-28 object-cover opacity-20 group-hover:opacity-30 transition-opacity rounded-tl-3xl"
-              />
             </Link>
           </motion.div>
         ))}

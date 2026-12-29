@@ -12,7 +12,7 @@ export default function CustomerReviews() {
   const next = () => setCurrent((c) => (c + 1) % testimonials.length);
 
   return (
-    <section className="px-4 lg:px-8 py-14 bg-gradient-to-br from-green-600 to-emerald-800 rounded-2xl mx-4 lg:mx-8 overflow-hidden">
+    <section className="relative mx-auto max-w-7xl overflow-hidden rounded-[28px] bg-gradient-to-br from-[#244d32] via-[#285c3b] to-[#183d2b] px-4 py-12 sm:px-8 lg:py-16">
       <div className="text-center mb-10">
         <h2 className="text-2xl md:text-3xl font-bold text-white">What Our Customers Say</h2>
         <p className="text-green-200 text-sm mt-2">Join 50,000+ happy shoppers</p>

@@ -45,15 +45,15 @@ export default function ProductCard({ product, className = "" }: ProductCardProp
       animate={{ opacity: 1, y: 0 }}
       whileHover={{ y: -3 }}
       transition={{ duration: 0.25 }}
-      className={`bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden group hover:shadow-md transition-shadow ${className}`}
+      className={`group overflow-hidden rounded-[22px] border border-[#29352a] bg-[#131a14] shadow-[0_8px_24px_rgba(0,0,0,.18)] transition-all duration-300 hover:-translate-y-1 hover:border-[#c5f36a]/40 hover:bg-[#171f18] hover:shadow-[0_18px_38px_rgba(0,0,0,.32)] ${className}`}
     >
       <Link href={`/product/${displayProduct.id}`} className="block">
         {/* Image */}
-        <div className="relative h-44 bg-gray-50 overflow-hidden">
+        <div className="relative h-36 overflow-hidden bg-[#1c251d] sm:h-44">
           <img
             src={displayProduct.image}
             alt={displayProduct.name}
-            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
           />
 
           {/* Discount badge */}
@@ -72,7 +72,7 @@ export default function ProductCard({ product, className = "" }: ProductCardProp
 
           {/* Wishlist & Quick view overlay */}
           <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300" />
-          <div className="absolute top-2 right-2 flex flex-col gap-1.5 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+          <div className="absolute right-2.5 top-2.5 flex flex-col gap-1.5 opacity-100 transition-opacity duration-300 sm:opacity-0 sm:group-hover:opacity-100">
             {!displayProduct.badge && (
               <button
                 onClick={(e) => {
@@ -82,7 +82,7 @@ export default function ProductCard({ product, className = "" }: ProductCardProp
                 className={`w-7 h-7 rounded-full flex items-center justify-center shadow-md transition-colors ${
                     isWishlisted(displayProduct.id)
                     ? "bg-rose-500 text-white"
-                    : "bg-white text-gray-600 hover:text-rose-500"
+                    : "bg-[#222c23] text-[#d8e0d4] hover:text-rose-400"
                 }`}
                 aria-label="Add to wishlist"
               >
@@ -93,14 +93,14 @@ export default function ProductCard({ product, className = "" }: ProductCardProp
         </div>
 
         {/* Content */}
-        <div className="p-3">
-          <p className="text-[11px] text-green-600 font-semibold uppercase tracking-wide mb-0.5">
+        <div className="p-3.5 pb-2">
+          <p className="mb-1 text-[10px] font-bold uppercase tracking-[.12em] text-[#a1bd73]">
             {displayProduct.brand}
           </p>
-          <h3 className="text-sm font-semibold text-gray-800 line-clamp-2 leading-snug mb-1.5">
+          <h3 className="mb-1.5 line-clamp-2 text-[13px] font-bold leading-snug text-[#e8eee5]">
             {displayProduct.name}
           </h3>
-          <p className="text-[11px] text-gray-400 mb-2">{displayProduct.weight}</p>
+          <p className="mb-2.5 text-[11px] text-[#899587]">{displayProduct.weight}</p>
 
           {/* Rating */}
           <div className="flex items-center gap-1 mb-3">
@@ -121,7 +121,7 @@ export default function ProductCard({ product, className = "" }: ProductCardProp
 
           {/* Price */}
           <div className="flex items-center gap-2 mb-3">
-            <span className="text-base font-bold text-gray-900">
+            <span className="text-base font-extrabold text-[#f1f4ed]">
               {formatPrice(displayProduct.price)}
             </span>
             {displayProduct.originalPrice > displayProduct.price && (
@@ -134,7 +134,7 @@ export default function ProductCard({ product, className = "" }: ProductCardProp
       </Link>
 
       {/* Add to cart */}
-      <div className="px-3 pb-3">
+        <div className="px-3.5 pb-3.5">
         {!displayProduct.inStock ? (
           <div className="w-full py-2 rounded-xl bg-red-50 border border-red-200 text-red-600 text-sm font-semibold text-center">
             Out of Stock
@@ -164,7 +164,7 @@ export default function ProductCard({ product, className = "" }: ProductCardProp
             className={`w-full py-2 rounded-xl text-sm font-semibold flex items-center justify-center gap-1.5 transition-all ${
               justAdded
                 ? "bg-green-600 text-white"
-                : "border-2 border-green-600 text-green-600 hover:bg-green-600 hover:text-white"
+                : "border border-[#c5f36a]/30 bg-[#c5f36a]/[.06] text-[#d2ff80] hover:border-[#c5f36a] hover:bg-[#c5f36a] hover:text-[#172016]"
             }`}
             aria-label={`Add ${displayProduct.name} to cart`}
           >

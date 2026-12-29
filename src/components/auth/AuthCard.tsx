@@ -13,12 +13,12 @@ interface AuthCardProps {
 
 export default function AuthCard({ children, title, subtitle, badge }: AuthCardProps) {
   return (
-    <div className="min-h-screen flex items-center justify-center relative overflow-hidden bg-gradient-to-br from-green-50 via-emerald-50 to-teal-50 px-4 py-12">
+    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#0b100d] px-4 py-12">
 
       {/* Background orbs */}
-      <div className="absolute top-[-10%] right-[-5%] w-96 h-96 rounded-full bg-gradient-to-br from-green-300/30 to-emerald-400/20 blur-3xl pointer-events-none" />
-      <div className="absolute bottom-[-10%] left-[-5%] w-80 h-80 rounded-full bg-gradient-to-tr from-teal-300/25 to-green-300/20 blur-3xl pointer-events-none" />
-      <div className="absolute top-1/2 left-1/3 w-64 h-64 rounded-full bg-emerald-200/15 blur-2xl pointer-events-none" />
+      <div className="pointer-events-none absolute right-[-5%] top-[-10%] h-96 w-96 rounded-full bg-[#c5f36a]/[.06] blur-3xl" />
+      <div className="pointer-events-none absolute bottom-[-10%] left-[-5%] h-80 w-80 rounded-full bg-[#33704a]/20 blur-3xl" />
+      <div className="pointer-events-none absolute left-1/3 top-1/2 h-64 w-64 rounded-full bg-[#c5f36a]/[.03] blur-2xl" />
 
       {/* Card */}
       <motion.div
@@ -28,12 +28,12 @@ export default function AuthCard({ children, title, subtitle, badge }: AuthCardP
         className="relative w-full max-w-md"
       >
         {/* Glassmorphism card */}
-        <div className="bg-white/80 backdrop-blur-xl border border-white/60 rounded-3xl shadow-2xl shadow-green-100/50 p-8 sm:p-10">
+        <div className="rounded-3xl border border-[#2b382c] bg-[#141b15]/90 p-8 shadow-2xl shadow-black/30 backdrop-blur-xl sm:p-10">
 
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2.5 mb-8 w-fit mx-auto group">
-            <img src="/store-logo.svg" alt="" className="w-10 h-10 object-contain group-hover:scale-105 transition-transform" />
-            <span className="text-lg font-bold bg-gradient-to-r from-green-700 to-emerald-600 bg-clip-text text-transparent leading-tight text-center">
+            <img src="/store-logo.svg" alt="" className="h-10 w-10 rounded-xl bg-[#c5f36a] p-1 object-contain transition-transform group-hover:scale-105" />
+            <span className="text-center text-lg font-extrabold leading-tight text-[#d2ff80]">
               VISHI DAILY
             </span>
           </Link>

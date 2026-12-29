@@ -33,7 +33,7 @@ export default function SearchBar() {
     <div className="relative w-full">
       {/* Search input — full width, prominent */}
       <div className="relative flex items-center w-full">
-        <Search className="absolute left-4 w-5 h-5 text-gray-400 pointer-events-none z-10" />
+        <Search className="pointer-events-none absolute left-4 z-10 h-5 w-5 text-[#a1b792]" />
 
         <input
           ref={inputRef}
@@ -43,7 +43,7 @@ export default function SearchBar() {
           onFocus={handleFocus}
           onKeyDown={onKeyDown}
           placeholder="Search for Products, Brands and More"
-          className="w-full h-11 pl-11 pr-10 rounded-lg border border-gray-300 bg-white text-sm text-gray-800 placeholder:text-gray-400 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-400 transition-all duration-200"
+          className="h-11 w-full rounded-xl border border-[#303c30] bg-[#171f18] pl-11 pr-10 text-sm text-[#edf2e9] placeholder:text-[#7e8b7d] transition-all duration-200 focus:border-[#9abb60] focus:bg-[#1c261c] focus:outline-none focus:ring-4 focus:ring-[#c5f36a]/10"
           aria-label="Search products"
           aria-autocomplete="list"
           aria-expanded={showDropdown}

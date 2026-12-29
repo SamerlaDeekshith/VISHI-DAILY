@@ -1,150 +1,96 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { useCallback, useEffect, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { ArrowRight, BadgeCheck, ChevronLeft, ChevronRight, Sparkles } from "lucide-react";
 import Link from "next/link";
 
 const slides = [
   {
-    id: 1,
-    headline: "Fresh Groceries at Your Doorstep",
-    sub: "Order before 11AM — get it by noon! Free delivery on orders above ₹500",
-    cta: "Shop Now",
-    ctaHref: "/category/groceries",
-    badge: "⚡ 30-min delivery",
-    bg: "from-green-600 via-green-700 to-emerald-800",
-    image: "https://images.unsplash.com/photo-1542838132-92c53300491e?w=700&q=80",
-    highlight: "Groceries",
+    eyebrow: "GOOD FOOD, GOOD MOOD",
+    headline: "A fresher kind of\neveryday shopping.",
+    copy: "Your neighbourhood favourites, picked with care and brought right to your door.",
+    cta: "Shop groceries",
+    href: "/category/groceries",
+    image: "https://images.unsplash.com/photo-1542838132-92c53300491e?w=1200&q=85",
+    imageAlt: "Fresh seasonal produce at a market",
   },
   {
-    id: 2,
-    headline: "Vijaya Dairy Products — Fresh Every Day",
-    sub: "Pure milk, butter, paneer, and curd. Sourced fresh from Andhra Pradesh farms.",
-    cta: "Explore Dairy",
-    ctaHref: "/category/vijaya-milk-products",
-    badge: "🥛 Farm Fresh",
-    bg: "from-blue-600 via-blue-700 to-indigo-800",
-    image: "https://images.unsplash.com/photo-1563636619-e9143da7973b?w=700&q=80",
-    highlight: "Vijaya Dairy",
+    eyebrow: "FRESH FROM THE FARM",
+    headline: "A little goodness\nin every glass.",
+    copy: "Milk, curd, paneer and more for all the little moments around your table.",
+    cta: "Explore dairy",
+    href: "/category/vijaya-milk-products",
+    image: "https://images.unsplash.com/photo-1563636619-e9143da7973b?w=1200&q=85",
+    imageAlt: "Fresh milk and dairy products",
   },
   {
-    id: 3,
-    headline: "Snacks & Drinks — Best Deals Today!",
-    sub: "Up to 30% off on your favourite chips, beverages, and cool drinks. Limited time!",
-    cta: "Grab Deals",
-    ctaHref: "/category/snacks",
-    badge: "🔥 Up to 30% OFF",
-    bg: "from-orange-500 via-amber-600 to-red-700",
-    image: "https://images.unsplash.com/photo-1566478989037-eec170784d0b?w=700&q=80",
-    highlight: "Deals",
+    eyebrow: "A GOOD DEAL IS ALWAYS IN SEASON",
+    headline: "Little treats.\nLovely prices.",
+    copy: "Discover something delicious and save a little on the things you love.",
+    cta: "See today’s offers",
+    href: "/#deals",
+    image: "https://images.unsplash.com/photo-1566478989037-eec170784d0b?w=1200&q=85",
+    imageAlt: "A colourful assortment of snacks",
   },
 ];
 
 export default function HeroBanner() {
   const [current, setCurrent] = useState(0);
-
-  const prev = useCallback(() =>
-    setCurrent((c) => (c - 1 + slides.length) % slides.length), []);
-  const next = useCallback(() =>
-    setCurrent((c) => (c + 1) % slides.length), []);
+  const prev = useCallback(() => setCurrent((value) => (value + slides.length - 1) % slides.length), []);
+  const next = useCallback(() => setCurrent((value) => (value + 1) % slides.length), []);
 
   useEffect(() => {
-    const t = setInterval(next, 5000);
-    return () => clearInterval(t);
+    const timer = window.setInterval(next, 6500);
+    return () => window.clearInterval(timer);
   }, [next]);
 
+  const slide = slides[current];
+
   return (
-    <section className="relative overflow-hidden rounded-2xl mx-4 mt-4 lg:mx-8" aria-label="Hero Banner">
-      <div className="relative h-[320px] md:h-[420px]">
+    <section className="mx-auto max-w-7xl px-4 pt-4 sm:px-6 sm:pt-6 lg:px-8" aria-label="Featured offers">
+      <div className="relative isolate min-h-[440px] overflow-hidden rounded-[28px] border border-[#2b372b] bg-[#111912] shadow-[0_25px_75px_rgba(0,0,0,.35)] sm:min-h-[500px] lg:min-h-[490px]">
+        <div className="pointer-events-none absolute -left-20 -top-28 h-80 w-80 rounded-full border border-[#c5f36a]/10" />
+        <div className="pointer-events-none absolute -left-10 -top-16 h-60 w-60 rounded-full border border-[#c5f36a]/10" />
         <AnimatePresence mode="wait">
           <motion.div
             key={current}
-            initial={{ opacity: 0, x: 60 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: -60 }}
-            transition={{ duration: 0.5, ease: "easeInOut" }}
-            className={`absolute inset-0 bg-gradient-to-br ${slides[current].bg} flex`}
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.35 }}
+            className="absolute inset-0"
           >
-            {/* Text content */}
-            <div className="flex-1 flex flex-col justify-center px-8 md:px-14 py-10 z-10">
-              <motion.span
-                initial={{ y: -10, opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                transition={{ delay: 0.15 }}
-                className="inline-flex items-center gap-1.5 bg-white/20 text-white text-xs font-semibold px-3 py-1.5 rounded-full w-fit mb-4 backdrop-blur-sm"
-              >
-                {slides[current].badge}
-              </motion.span>
-              <motion.h1
-                initial={{ y: 20, opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                transition={{ delay: 0.2 }}
-                className="text-2xl md:text-4xl font-bold text-white leading-tight mb-3 max-w-md"
-              >
-                {slides[current].headline}
-              </motion.h1>
-              <motion.p
-                initial={{ y: 20, opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                transition={{ delay: 0.3 }}
-                className="text-white/80 text-sm md:text-base mb-6 max-w-sm leading-relaxed"
-              >
-                {slides[current].sub}
-              </motion.p>
-              <motion.div
-                initial={{ y: 20, opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                transition={{ delay: 0.4 }}
-              >
-                <Link
-                  href={slides[current].ctaHref}
-                  className="inline-flex items-center gap-2 bg-white text-gray-900 font-bold px-6 py-3 rounded-xl hover:bg-gray-100 transition-colors shadow-lg text-sm"
-                >
-                  {slides[current].cta} →
-                </Link>
-              </motion.div>
+            <div className="absolute inset-0 lg:left-[43%]">
+              <img src={slide.image} alt={slide.imageAlt} className="h-full w-full object-cover object-center" />
+              <div className="absolute inset-0 bg-gradient-to-r from-[#111912] via-[#111912]/80 to-transparent lg:from-[#111912] lg:via-[#111912]/25" />
+              <div className="absolute inset-0 bg-[#09100b]/20" />
             </div>
-
-            {/* Image */}
-            <div className="hidden md:block relative w-[340px] flex-shrink-0">
-              <img
-                src={slides[current].image}
-                alt={slides[current].headline}
-                className="absolute inset-0 w-full h-full object-cover opacity-30"
-              />
+            <div className="relative z-10 flex min-h-[440px] items-center px-7 py-12 sm:min-h-[500px] sm:px-12 lg:min-h-[490px] lg:w-[58%] lg:px-16">
+              <div className="max-w-xl">
+                <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#c5f36a]/20 bg-[#c5f36a]/[.08] px-3.5 py-2 text-[10px] font-bold tracking-[.16em] text-[#d2ff80] shadow-sm backdrop-blur-sm sm:text-[11px]">
+                  <Sparkles className="h-3.5 w-3.5 text-[#c5f36a]" /> {slide.eyebrow}
+                </div>
+                <h1 className="whitespace-pre-line text-[2.55rem] font-extrabold leading-[1.06] tracking-[-.055em] text-[#f1f4ed] sm:text-6xl lg:text-[4.1rem]">
+                  {slide.headline}
+                </h1>
+                <p className="mt-5 max-w-md text-sm leading-7 text-[#aab7a8] sm:text-base">{slide.copy}</p>
+                <div className="mt-8 flex flex-wrap items-center gap-4">
+                  <Link href={slide.href} className="group inline-flex items-center gap-3 rounded-full bg-[#c5f36a] px-6 py-3.5 text-sm font-extrabold text-[#172016] shadow-[0_10px_30px_rgba(197,243,106,.16)] transition hover:-translate-y-0.5 hover:bg-[#d2ff80]">
+                    {slide.cta}<ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                  </Link>
+                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#a5b1a4]"><BadgeCheck className="h-4 w-4 text-[#c5f36a]" /> Picked fresh, every day</span>
+                </div>
+              </div>
             </div>
           </motion.div>
         </AnimatePresence>
-
-        {/* Navigation buttons */}
-        <button
-          onClick={prev}
-          className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center text-white hover:bg-white/40 transition-colors z-20"
-          aria-label="Previous slide"
-        >
-          <ChevronLeft className="w-5 h-5" />
-        </button>
-        <button
-          onClick={next}
-          className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center text-white hover:bg-white/40 transition-colors z-20"
-          aria-label="Next slide"
-        >
-          <ChevronRight className="w-5 h-5" />
-        </button>
-
-        {/* Dots */}
-        <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2 z-20">
-          {slides.map((_, i) => (
-            <button
-              key={i}
-              onClick={() => setCurrent(i)}
-              className={`h-1.5 rounded-full transition-all duration-300 ${
-                i === current ? "w-6 bg-white" : "w-1.5 bg-white/40"
-              }`}
-              aria-label={`Go to slide ${i + 1}`}
-            />
-          ))}
+        <div className="absolute bottom-5 right-5 z-20 flex items-center gap-2 sm:bottom-7 sm:right-8">
+          <div className="mr-2 flex items-center gap-1.5 rounded-full border border-white/10 bg-[#0b100d]/75 px-3 py-2 backdrop-blur-sm">
+            {slides.map((item, index) => <button key={item.eyebrow} onClick={() => setCurrent(index)} aria-label={`Show slide ${index + 1}`} className={`h-1.5 rounded-full transition-all ${current === index ? "w-7 bg-[#c5f36a]" : "w-1.5 bg-white/30"}`} />)}
+          </div>
+          <button onClick={prev} aria-label="Previous offer" className="grid h-10 w-10 place-items-center rounded-full border border-white/10 bg-[#111912]/85 text-[#d9e5d5] shadow-sm backdrop-blur-sm transition hover:border-[#c5f36a]/40 hover:text-[#c5f36a]"><ChevronLeft className="h-4 w-4" /></button>
+          <button onClick={next} aria-label="Next offer" className="grid h-10 w-10 place-items-center rounded-full border border-white/10 bg-[#111912]/85 text-[#d9e5d5] shadow-sm backdrop-blur-sm transition hover:border-[#c5f36a]/40 hover:text-[#c5f36a]"><ChevronRight className="h-4 w-4" /></button>
         </div>
       </div>
     </section>

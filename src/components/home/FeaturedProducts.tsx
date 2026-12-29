@@ -12,10 +12,10 @@ export default function FeaturedProducts() {
   const { addItem, getItemQuantity, updateQuantity } = useCart();
 
   return (
-    <section className="px-4 lg:px-8 py-10 bg-gradient-to-br from-green-50 to-emerald-50 rounded-2xl mx-4 lg:mx-8">
+    <section className="mx-auto max-w-7xl rounded-[28px] border border-[#2a372b] bg-gradient-to-br from-[#131b14] to-[#171e16] px-4 py-9 shadow-[0_18px_50px_rgba(0,0,0,.2)] sm:px-6 lg:px-8 lg:py-11">
       <div className="flex items-center justify-between mb-6">
         <div>
-          <h2 className="text-2xl font-bold text-gray-900">⭐ Featured Products</h2>
+          <h2 className="text-2xl font-extrabold tracking-tight text-[#f0f3eb] sm:text-3xl">Featured for your table</h2>
           <p className="text-sm text-gray-500 mt-1">Handpicked for quality and value</p>
         </div>
         <Link href="/category/groceries" className="flex items-center gap-1 text-sm text-green-600 font-semibold hover:underline">
@@ -33,7 +33,7 @@ export default function FeaturedProducts() {
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.1 }}
-              className="bg-white rounded-2xl shadow-sm border border-green-100 overflow-hidden flex gap-4 p-4 hover:shadow-md transition-shadow"
+              className="flex gap-4 overflow-hidden rounded-[22px] border border-[#29352a] bg-[#192219] p-4 shadow-sm transition-all hover:-translate-y-0.5 hover:border-[#c5f36a]/30 hover:shadow-md"
             >
               <Link href={`/product/${product.id}`} className="flex-shrink-0">
                 <img

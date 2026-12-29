@@ -54,13 +54,13 @@ const footerLinks = {
 
 export default function Footer() {
   return (
-    <footer className="bg-gray-900 text-gray-300">
+    <footer className="mt-10 bg-[#183d2b] text-[#d9e2d7]">
       <div className="max-w-7xl mx-auto px-4 py-14">
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8">
           {/* Brand */}
           <div className="col-span-2">
             <Link href="/" className="flex items-center gap-2 mb-4">
-              <img src="/store-logo.svg" alt="" className="w-9 h-9 object-contain" />
+              <img src="/store-logo.svg" alt="" className="h-9 w-9 rounded-xl bg-[#c5f36a] p-1 object-contain" />
               <span className="text-lg font-bold text-white leading-tight">
                 VISHI DAILY
               </span>

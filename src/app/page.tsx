@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen bg-gray-50 space-y-2 pb-10">
+    <div className="min-h-screen space-y-0 bg-[#0b100d] pb-10">
       <HeroBanner />
       <CategoryGrid />
       <TodaysDeals />

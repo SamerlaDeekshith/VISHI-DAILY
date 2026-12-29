@@ -1,25 +1,13 @@
-"use client";
-
-import { motion } from "framer-motion";
-import { Tag, Truck, Gift } from "lucide-react";
-
-const messages = [
-  { icon: <Truck className="w-3 h-3" />, text: "FREE delivery on orders above ₹500!" },
-  { icon: <Tag className="w-3 h-3" />, text: "Use code FRESH10 — Get 10% off your first order" },
-  { icon: <Gift className="w-3 h-3" />, text: "Exclusive Vijaya Milk deals every day!" },
-];
+import { Leaf, Truck } from "lucide-react";
 
 export default function AnnouncementBar() {
   return (
-    <div className="bg-green-700 text-white text-xs py-2 overflow-hidden">
-      <div className="flex items-center gap-12 animate-marquee whitespace-nowrap">
-        {[...messages, ...messages].map((msg, i) => (
-          <span key={i} className="flex items-center gap-1.5 font-medium">
-            {msg.icon}
-            {msg.text}
-            <span className="mx-4 opacity-40">|</span>
-          </span>
-        ))}
+    <div className="bg-[#c5f36a] text-[#142016] text-[11px] sm:text-xs">
+      <div className="mx-auto flex max-w-7xl items-center justify-center gap-2 px-4 py-2 text-center font-medium tracking-wide">
+        <Leaf className="h-3.5 w-3.5 text-[#35573a]" />
+        <span>Fresh picks, fair prices, delivered with care</span>
+        <span className="mx-1 hidden text-[#19311e]/40 sm:inline">·</span>
+        <span className="hidden items-center gap-1.5 text-[#27442d]/80 sm:inline-flex"><Truck className="h-3.5 w-3.5" /> Free delivery over Rs 500</span>
       </div>
     </div>
   );
